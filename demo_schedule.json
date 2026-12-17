@@ -1,0 +1,176 @@
+{
+  "steps": [
+    {
+      "step": 0,
+      "dur": 12000,
+      "audio": {
+        "at": 400,
+        "from": 0.0,
+        "rate": 1.0,
+        "dur": 6200
+      }
+    },
+    {
+      "step": 1,
+      "dur": 10000,
+      "audio": {
+        "at": 300,
+        "from": 5.94,
+        "rate": 1.0,
+        "dur": 1600
+      }
+    },
+    {
+      "step": 2,
+      "dur": 12900,
+      "audio": {
+        "at": 300,
+        "from": 6.28,
+        "rate": 0.55,
+        "dur": 2500
+      }
+    },
+    {
+      "step": 3,
+      "dur": 14600,
+      "audio": {
+        "at": 300,
+        "from": 11.05,
+        "rate": 0.55,
+        "dur": 3000
+      }
+    },
+    {
+      "step": 4,
+      "dur": 10000
+    },
+    {
+      "step": 5,
+      "dur": 17800
+    },
+    {
+      "step": 6,
+      "dur": 13400
+    },
+    {
+      "step": 7,
+      "dur": 10200,
+      "audio": {
+        "at": 400,
+        "from": 14.25,
+        "rate": 1.0,
+        "dur": 8500
+      }
+    }
+  ],
+  "outroDur": 9300,
+  "meta": {
+    "voiceLead": 0.7,
+    "outroVoice": "outro",
+    "stepMeta": [
+      {
+        "step": 0,
+        "dur": 12000,
+        "voice": {
+          "name": "step_0",
+          "at": 600,
+          "dur": 10008
+        },
+        "audio": {
+          "at": 400,
+          "from": 0.0,
+          "rate": 1.0,
+          "dur": 6200
+        }
+      },
+      {
+        "step": 1,
+        "dur": 10000,
+        "voice": {
+          "name": "step_1",
+          "at": 450,
+          "dur": 8184
+        },
+        "audio": {
+          "at": 300,
+          "from": 5.94,
+          "rate": 1.0,
+          "dur": 1600
+        }
+      },
+      {
+        "step": 2,
+        "dur": 12900,
+        "voice": {
+          "name": "step_2",
+          "at": 450,
+          "dur": 11088
+        },
+        "audio": {
+          "at": 300,
+          "from": 6.28,
+          "rate": 0.55,
+          "dur": 2500
+        }
+      },
+      {
+        "step": 3,
+        "dur": 14600,
+        "voice": {
+          "name": "step_3",
+          "at": 450,
+          "dur": 12768
+        },
+        "audio": {
+          "at": 300,
+          "from": 11.05,
+          "rate": 0.55,
+          "dur": 3000
+        }
+      },
+      {
+        "step": 4,
+        "dur": 10000,
+        "voice": {
+          "name": "step_4",
+          "at": 450,
+          "dur": 8232
+        }
+      },
+      {
+        "step": 5,
+        "dur": 17800,
+        "voice": {
+          "name": "step_5",
+          "at": 450,
+          "dur": 15312
+        }
+      },
+      {
+        "step": 6,
+        "dur": 13400,
+        "voice": {
+          "name": "step_6",
+          "at": 450,
+          "dur": 11568
+        }
+      },
+      {
+        "step": 7,
+        "dur": 10200,
+        "voice": {
+          "name": "step_7",
+          "at": 450,
+          "dur": 7776
+        },
+        "audio": {
+          "at": 400,
+          "from": 14.25,
+          "rate": 1.0,
+          "dur": 8500
+        }
+      }
+    ],
+    "total": 110.2
+  }
+}

@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>听键成诗 · 从 28.51 秒键盘声反推宋词</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="bg-grid"></div>
+
+  <!-- Demo-mode top bar -->
+  <div class="demo-top" id="demoTop">
+    <div class="brand"><i></i>听键成诗 · 现场演示</div>
+    <div class="progress-wrap">
+      <span id="demoStepLabel">STEP 01 / 08</span>
+      <div class="demo-progress"><span id="demoBar"></span></div>
+      <span id="demoClock">00:00</span>
+    </div>
+  </div>
+  <div class="demo-caption" id="demoCaption"><b>实际音频与真实语料</b> · 不是静态截图，每一步都可由代码复查</div>
+
+  <!-- Main topbar -->
+  <header class="topbar">
+    <a class="logo" href="#home">
+      <span class="logo-mark">听</span>
+      <span>听键成诗<small>AUDIO · POEM · AGENT</small></span>
+    </a>
+    <nav class="nav">
+      <a href="#home">首页</a>
+      <a href="#video">演示视频</a>
+      <a href="#workbench">交互分析</a>
+      <a href="#process">制作过程</a>
+      <a href="#stack">能力拆解</a>
+    </nav>
+    <div class="top-badges">
+      <span class="badge">真实音频 <b>28.51s</b></span>
+      <span class="badge">全宋词 <b>21,050 首</b></span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="hero-eyebrow"><i></i>28.51 秒机械键盘原声 · 0 句人工提示</div>
+        <h1>你可以听出这是<br>在敲<em>哪首诗词</em>吗？</h1>
+        <p class="hero-sub">
+          把一段只有敲击声、没有语义的录音，拆成 <b>波形包络 + 峰数区间 + 重复声型</b>，
+          再用 21,050 首《全宋词》逐层过滤——最后指向北宋柳永的
+          <b>《雨霖铃 · 寒蝉凄切》</b>。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#video">▶ 观看演示视频</a>
+          <a class="btn btn-ghost" href="#workbench">体验交互分析</a>
+          <a class="btn btn-ghost" href="#process">AI 制作过程 →</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><b>21,050</b><span>全宋词条目</span></div>
+          <div class="hero-stat"><b>147,663</b><span>连续八句窗口</span></div>
+          <div class="hero-stat"><b>12 → 1</b><span>最终收敛候选</span></div>
+          <div class="hero-stat"><b>8 步</b><span>可交互可视化</span></div>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="hp-head">
+          <div class="hp-title">键盘原声 · 28.51 秒</div>
+          <div class="hp-live"><i></i>REAL AUDIO · 16 kHz MONO</div>
+        </div>
+        <canvas id="waveHero"></canvas>
+        <div class="hp-controls">
+          <button class="play-btn" id="heroPlayBtn" title="播放/暂停原声">▶</button>
+          <div class="hp-time"><b id="heroTime">0.00</b> / 28.51 秒</div>
+          <div class="hp-caption">点击波形任意位置可跳转试听</div>
+        </div>
+        <div class="hp-foot">
+          <span>来源：小红书 @_Turing《被GPT震惊到了！》</span>
+          <span>标题：<b>被 GPT 震惊到了！这也能听出来？</b></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DEMO VIDEO ================= -->
+    <section class="section" id="video">
+      <div class="section-head">
+        <div class="eyebrow">DEMO VIDEO</div>
+        <h2>用一段干净的演示视频看完全部推理</h2>
+        <p>由本机 Playwright 以 1920×1080 自动录制网页交互，叠加中文旁白、紧张感电子配乐与真实键盘原声，再用 ffmpeg 压制输出（100 MB 以内）。</p>
+      </div>
+      <div class="video-grid">
+        <div class="video-frame">
+          <div class="video-inner">
+            <video id="demoVideo" src="demo.mp4" poster="assets/poster.jpg" controls preload="metadata" playsinline>
+              你的浏览器不支持 HTML5 视频，请直接打开 demo.mp4。
+            </video>
+          </div>
+        </div>
+        <div class="video-side">
+          <div class="side-card">
+            <div class="num">01 / NARRATION</div>
+            <h4>中文旁白与紧张氛围配乐</h4>
+            <p>8 步推理配逐句中文旁白，底层加入低频 Drone、132 BPM 心跳脉冲、滴答声、上升 Risers 与揭晓重音 Boom。</p>
+          </div>
+          <div class="side-card">
+            <div class="num">02 / REAL AUDIO</div>
+            <h4>真实键盘原声与波形</h4>
+            <p>从原视频前 28.51 秒提取的机械键盘录音，<b>456,160 个采样点</b>，在关键步骤同步回放。</p>
+          </div>
+          <div class="side-card">
+            <div class="num">03 / CRISP 1080P</div>
+            <h4>大号高对比字体 · 1080p 清晰录制</h4>
+            <p>全部改用微软雅黑粗体/等宽大字号，<b>1920×1080 + CRF 18</b> 压制，文字锐利不糊，文件控制在 100 MB 内。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INTERACTIVE WORKBENCH ================= -->
+    <section class="section workbench-section" id="workbench">
+      <div class="section-head">
+        <div class="eyebrow">INTERACTIVE WORKBENCH</div>
+        <h2>八步交互分析：亲手走一遍从噪声到宋词</h2>
+        <p>每一步都是动态 Canvas / DOM 可视化，而不是静态 PPT。点击左侧步骤或“自动放映”即可播放动画；底部步骤 1 还可以直接播放原声。</p>
+      </div>
+
+      <div class="workbench">
+        <aside class="steps-nav" id="stepsNav">
+          <button class="step-tab active" data-step="0"><span class="step-num">01</span>原声与八段断句</button>
+          <button class="step-tab" data-step="1"><span class="step-num">02</span>第三段峰数估计</button>
+          <button class="step-tab" data-step="2"><span class="step-num">03</span>重复声型 ABAB</button>
+          <button class="step-tab" data-step="3"><span class="step-num">04</span>第五段的重复</button>
+          <button class="step-tab" data-step="4"><span class="step-num">05</span>全宋词漏斗检索</button>
+          <button class="step-tab" data-step="5"><span class="step-num">06</span>同音字交叉核对</button>
+          <button class="step-tab" data-step="6"><span class="step-num">07</span>八句键数对照</button>
+          <button class="step-tab" data-step="7"><span class="step-num">08</span>最终揭晓 · 雨霖铃</button>
+        </aside>
+
+        <div class="stage-wrap">
+          <div class="stage-top">
+            <div class="stage-eyebrow" id="stageEyebrow">STEP 01 / 08</div>
+            <h3 id="stageCaption">原声波形与八处收尾声断句</h3>
+          </div>
+
+          <div class="stage" id="stage">
+            <!-- PANEL 0 -->
+            <article class="panel active" data-panel="0" id="panel-0">
+              <div class="p-head">
+                <h4>28.51 秒键盘原声：先找到八处收尾声</h4>
+                <p>每段最后，都有两下很像的重音。这样的收尾声一共找到 <span class="cyan">8 处</span>，先把录音分成八小段。</p>
+              </div>
+              <div class="audio-deck">
+                <button class="play-btn" id="panelPlayBtn" title="播放/暂停原声">▶</button>
+                <div class="audio-meta">键盘原声 · <b id="panelTime">0.00</b> / 28.51 秒</div>
+                <div class="seg-legend">
+                  <span><i style="background: rgba(115,216,232,0.55)"></i>波形能量</span>
+                  <span><i style="background: var(--gold)"></i>疑似标点 / 空格时刻</span>
+                </div>
+              </div>
+              <canvas id="waveFull" class="canvas-main"></canvas>
+              <div class="boundary-row" id="boundaryRow"></div>
+              <div class="hint-line">下方标出疑似标点在原录音中的时刻（秒） · 点击波形任意位置可跳转播放</div>
+              <div class="hint-line" style="margin-top:6px;font-size:13px;color:var(--dim)">提示：完整演示视频包含中文旁白与紧张氛围配乐，请在上方「演示视频」播放</div>
+            </article>
+
+            <!-- PANEL 1 -->
+            <article class="panel" data-panel="1" id="panel-1">
+              <div class="p-head">
+                <h4>怎样把响声换算成键数？</h4>
+                <p>先去掉疑似空格和标点，再把挨得太近的波峰合并。同一个键按下和回弹都可能发声，所以用多组参数给出区间。</p>
+              </div>
+              <div class="seg3-banner">
+                <span>第三段 · 原录音 6.16 至 7.20 秒</span>
+                <span class="chip">numpy/scipy find_peaks 真实计算</span>
+              </div>
+              <div class="peak-rows">
+                <div class="peak-row">
+                  <div class="peak-label">设置一<small>min_dist = 25ms</small></div>
+                  <div class="peak-canvas-wrap"><canvas id="wavePeak1"></canvas></div>
+                  <div class="peak-count cyan"><b id="peakCount1">13</b><span>个峰</span></div>
+                </div>
+                <div class="peak-row gold">
+                  <div class="peak-label">设置二<small>min_dist = 20ms</small></div>
+                  <div class="peak-canvas-wrap"><canvas id="wavePeak2"></canvas></div>
+                  <div class="peak-count"><b id="peakCount2">16</b><span>个峰</span></div>
+                </div>
+              </div>
+              <div class="hint-line">若按下、回弹各算一峰，13～16 个峰粗估约 <b>7～8 键</b>。</div>
+            </article>
+
+            <!-- PANEL 2 -->
+            <article class="panel" data-panel="2" id="panel-2">
+              <div class="p-head">
+                <h4>第三段末尾，有四下值得听</h4>
+                <p>对齐每次敲击的起音，给波形和频谱都相似的声音做相同记号：第三段末尾可以写成 <span class="gold">A B  A B</span>。</p>
+              </div>
+              <div class="abab-grid" id="ababCards"></div>
+              <div class="abab-gaps">
+                <div class="gap-card"><span>第一组 A → B（6.700s → 6.794s）</span><b>94 毫秒</b></div>
+                <div class="gap-card"><span>第二组 A → B（6.931s → 7.028s）</span><b>97 毫秒</b></div>
+              </div>
+              <div class="decode-strip">
+                <span>连击节奏几乎一致 →</span>
+                <span class="pill-letter a">A</span><span class="pill-letter b">B</span>
+                <span class="pill-letter a">A</span><span class="pill-letter b">B</span>
+                <span>→ 对应「去去」的全拼：</span>
+                <span class="pill-letter a">Q</span><span class="pill-letter b">U</span>
+                <span class="pill-letter a">Q</span><span class="pill-letter b">U</span>
+              </div>
+            </article>
+
+            <!-- PANEL 3 -->
+            <article class="panel" data-panel="3" id="panel-3">
+              <div class="p-head">
+                <h4>第五段，前两下又响了第三次</h4>
+                <p>先听四下，再听同样的四下，最后留意下一组的开头——<span class="gold">C D E F · C D E F · C D</span>。</p>
+              </div>
+              <canvas id="waveSeg5"></canvas>
+              <div class="tokens" id="seg5Tokens"></div>
+              <div class="seg5-explain">
+                暮霭沉沉楚天阔 → MU AI <b>CHEN CHEN CHU</b> TIAN KUO · 三次 <b>CH</b> 开头，前两下又响了第三次
+              </div>
+            </article>
+
+            <!-- PANEL 4 -->
+            <article class="panel" data-panel="4" id="panel-4">
+              <div class="p-head">
+                <h4>把诗词也写成键盘上的字母：全宋词漏斗</h4>
+                <p>假设用全拼，每次取连续八小句与八段录音对应。本机真实下载《全宋词》22 个文件，逐层过滤。</p>
+              </div>
+              <div class="corpus-topline">
+                <span>语料：<b>chinese-poetry 全宋词</b></span>
+                <span>共 <b>21,050</b> 首</span>
+                <span><b>290,679</b> 句</span>
+                <span>8.86 MB · 22 个 JSON</span>
+                <span class="chip">本机独立复现</span>
+              </div>
+              <div class="funnel" id="funnel"></div>
+              <div class="compare-strip">
+                <span>原视频语料（中华古诗文数据库 + 全宋词不同版本）：187,762 → 836 → 108</span>
+                <span><b>本机独立复现：147,663 → 633 → 16 → 12 → 柳永《雨霖铃》#1</b></span>
+              </div>
+              <div class="candidates-head"><span>12 组最终候选</span><span>点击展开查看八句拼音与重复模式</span></div>
+              <div class="candidate-list" id="candidateList"></div>
+            </article>
+
+            <!-- PANEL 5 -->
+            <article class="panel" data-panel="5" id="panel-5">
+              <div class="p-head">
+                <h4>再借参照字核对：两次「去」与两次「沉」</h4>
+                <p>“秋”的第一个键是 Q，“语”的第二个键是 U；“冷”的 E、N 则用来核对两个“沉”。相关性越接近 1，波形越相似（参考基线 0.24）。</p>
+              </div>
+              <div class="verify-grid">
+                <div class="verify-card">
+                  <h5>① 参照字核对两次「去」：Q · U</h5>
+                  <div class="verify-line"><span>秋 <b>Q I U</b> → 取 <b>Q</b>（26.081s）</span><span class="cval">0.76 / 0.66</span></div>
+                  <div class="verify-wave-row">
+                    <div class="vw"><canvas id="vwQiuQ"></canvas><small>秋 · Q · 26.081s</small></div>
+                    <div class="vw"><canvas id="vwQu1"></canvas><small>第一个去 · Q · 6.700s</small></div>
+                    <div class="vw"><canvas id="vwQu2"></canvas><small>第二个去 · Q · 6.931s</small></div>
+                  </div>
+                  <div class="verify-line" style="margin-top:10px"><span>语 <b>Y U</b> → 取 <b>U</b>（4.343s）</span><span class="cval">0.75 / 0.77</span></div>
+                  <div class="verify-wave-row">
+                    <div class="vw"><canvas id="vwYuU"></canvas><small>语 · U · 4.343s</small></div>
+                    <div class="vw"><canvas id="vwQuU1"></canvas><small>第一个去 · U · 6.794s</small></div>
+                    <div class="vw"><canvas id="vwQuU2"></canvas><small>第二个去 · U · 7.028s</small></div>
+                  </div>
+                </div>
+                <div class="verify-card">
+                  <h5>② 参照字「冷 LENG」核对两次「沉 CHEN」</h5>
+                  <div class="verify-line"><span>冷 · <b>E</b>（24.004s）↔ 沉 E（11.665s / 12.100s）</span><span class="cval">0.77 / 0.85</span></div>
+                  <div class="verify-wave-row">
+                    <div class="vw"><canvas id="vwLengE"></canvas><small>冷 · E · 24.004s</small></div>
+                    <div class="vw"><canvas id="vwChenE1"></canvas><small>第一个沉 · E · 11.665s</small></div>
+                    <div class="vw"><canvas id="vwChenE2"></canvas><small>第二个沉 · E · 12.100s</small></div>
+                  </div>
+                  <div class="verify-line" style="margin-top:10px"><span>冷 · <b>N</b>（24.104s）↔ 沉 N（11.762s / 12.201s）</span><span class="cval">0.88 / 0.72</span></div>
+                  <div class="verify-wave-row">
+                    <div class="vw"><canvas id="vwLengN"></canvas><small>冷 · N · 24.104s</small></div>
+                    <div class="vw"><canvas id="vwChenN1"></canvas><small>第一个沉 · N · 11.762s</small></div>
+                    <div class="vw"><canvas id="vwChenN2"></canvas><small>第二个沉 · N · 12.201s</small></div>
+                  </div>
+                </div>
+              </div>
+              <div class="qing-card">
+                <div class="qh">同音对：“<b>多情</b>自古伤离别”的「情」与“冷落<b>清</b>秋节”的「清」，全拼都要敲 <b>Q I N G</b></div>
+                <div class="qing-pair">
+                  <div><canvas id="waveQing1"></canvas><small>多情自古伤离别 · 15.074 秒</small></div>
+                  <div><canvas id="waveQing2"></canvas><small>冷落清秋节 · 25.379 秒</small></div>
+                </div>
+                <div class="qing-note">两组相隔约 10.31 秒，四声敲击的节奏和音色都相近 · 四次比对相关系数 0.66～0.88，远高于基线 0.24</div>
+              </div>
+            </article>
+
+            <!-- PANEL 6 -->
+            <article class="panel" data-panel="6" id="panel-6">
+              <div class="p-head">
+                <h4>把八句拼音和最初的估计对照</h4>
+                <p>每个字母算一键，空格和标点不计。圆点标出全拼所需的键数，青色粗线表示录音估计的键数区间。</p>
+              </div>
+              <div class="keytable">
+                <div class="kt-head">
+                  <div>候选原句</div><div>估计键数</div><div>0 &nbsp;&nbsp;&nbsp;&nbsp; 7 &nbsp;&nbsp;&nbsp;&nbsp; 14 &nbsp;&nbsp;&nbsp;&nbsp; 21 &nbsp;&nbsp;&nbsp;&nbsp; 28 键</div><div style="text-align:right">全拼键数</div>
+                </div>
+                <div id="keyTable"></div>
+              </div>
+              <div class="hint-line">有 <b>5 句</b>落在估计范围内，其余 3 句离范围边界相差 1～2 键（还会受连击、回弹和改字影响）。</div>
+            </article>
+
+            <!-- PANEL 7 -->
+            <article class="panel" data-panel="7" id="panel-7">
+              <div class="reveal">
+                <div class="reveal-eyebrow">两处重复 · 同音核对 · 键数对照 → 唯一高置信候选</div>
+                <h3>雨霖铃 · 寒蝉凄切</h3>
+                <div class="poem-author">北宋 · 柳永</div>
+                <div class="poem-lines" id="poemLines"></div>
+                <div class="reveal-foot">
+                  <span>金色字句 = 28.51 秒键盘里敲出的连续八句</span>
+                  <button class="mini-btn" id="replayBtn">▶ 再听一遍原声</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="stage-controls">
+            <button class="ctrl-btn" id="prevBtn">← 上一步</button>
+            <button class="ctrl-btn" id="autoBtn">▶ 自动放映</button>
+            <button class="ctrl-btn" id="nextBtn">下一步 →</button>
+            <div class="stage-dots" id="stageDots"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROCESS ================= -->
+    <section class="section" id="process">
+      <div class="section-head">
+        <div class="eyebrow">BEHIND THE SCENES · 动态制作过程</div>
+        <h2>这个网页和视频，是怎么在会话里造出来的</h2>
+        <p>没有任何现成模板：从解析小红书短链、下载音视频，到信号处理、全宋词检索、网页可视化和 1080p 自动录屏，全部由 AI Agent 端到端自动执行。</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="timeline" id="processTimeline">
+          <div class="tl-item active">
+            <div class="tl-num">01</div>
+            <div class="tl-body">
+              <h4>解析链接 · 下载原始素材 <span class="tl-tag">完成</span></h4>
+              <p>用本机保存的小红书登录态打开短链，拿到笔记 <code>6b215dd7000000000f02a4d0</code> 的真实视频直链并下载 7.9 MB 原片。</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-num">02</div>
+            <div class="tl-body">
+              <h4>拆解原片 · 提取音轨与关键帧 <span class="tl-tag">完成</span></h4>
+              <p><code>ffmpeg</code> 提取 22 张关键帧识别 8 步推理流程；裁出前 28.51 秒机械键盘原声（456,160 采样点）。</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-num">03</div>
+            <div class="tl-body">
+              <h4>真实声学信号处理 <span class="tl-tag">完成</span></h4>
+              <p><code>numpy + scipy</code> 计算 RMS 包络、<code>find_peaks</code> 多组峰检测，在第三段真实得到 13 / 16 个峰；切片提取重复按键波形。</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-num">04</div>
+            <div class="tl-body">
+              <h4>下载全宋词 · 运行拼音漏斗 <span class="tl-tag">完成</span></h4>
+              <p>拉取 chinese-poetry 22 个 JSON（8.86 MB / 21,050 首 / 290,679 句），用 <code>pypinyin</code> 真实筛选 <code>147,663 → 633 → 16 → 12 → 雨霖铃 #1</code>。</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-num">05</div>
+            <div class="tl-body">
+              <h4>编写交互网页与动态可视化 <span class="tl-tag">完成</span></h4>
+              <p>手写 <code>index.html / styles.css / app.js</code>：8 步交互 Canvas 舞台 + 动态语料漏斗 + 终端制作日志。</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-num">06</div>
+            <div class="tl-body">
+              <h4>自动录制干净演示视频 <span class="tl-tag">完成</span></h4>
+              <p>Playwright 以 1920×1080 打开 <code>?demo=1</code> 自动放映模式录屏，ffmpeg 合成原声轨与轻柔环境音，输出 <code>demo.mp4</code>。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="terminal">
+          <div class="term-bar">
+            <div class="term-dots"><i></i><i></i><i></i></div>
+            <span>agent@local — 键盘听诗演示</span>
+            <span class="term-live">● LIVE</span>
+          </div>
+          <div class="term-body" id="termBody"></div>
+        </div>
+      </div>
+
+      <div class="metric-grid">
+        <div class="metric-card"><b>456,160</b><span>音频采样点</span><small>28.51s @ 16kHz</small></div>
+        <div class="metric-card"><b>21,050</b><span>全宋词条目</span><small>290,679 句</small></div>
+        <div class="metric-card"><b>147,663</b><span>连续八句窗口</span><small>→ 633 → 16 → 12 → 1</small></div>
+        <div class="metric-card"><b>22</b><span>关键帧解析</span><small>覆盖 208.5s 原片</small></div>
+        <div class="metric-card"><b>0</b><span>外部模板依赖</span><small>单页原生 Canvas / JS</small></div>
+      </div>
+    </section>
+
+    <!-- ================= STACK ================= -->
+    <section class="section" id="stack">
+      <div class="section-head">
+        <div class="eyebrow">CAPABILITY BREAKDOWN</div>
+        <h2>这道题真正考的是什么能力</h2>
+        <p>不是“让大模型凭空猜诗”，而是把模糊的感知问题改造成可验证的信号处理 + 约束搜索 + 可视化工程闭环。</p>
+      </div>
+      <div class="stack-grid">
+        <div class="stack-card">
+          <div class="stack-ico">∿</div>
+          <h4>声学信号处理</h4>
+          <p>RMS 包络、局部极小值断句、<code>find_peaks</code> 多参数峰检测、重复按键波形切片与相关性比对。</p>
+        </div>
+        <div class="stack-card">
+          <div class="stack-ico">拼</div>
+          <h4>中文语言约束</h4>
+          <p>把汉字映射为全拼按键序列，用 <code>XYXY</code> 重复声型、四字母叠词、跨句同音字约束搜索空间。</p>
+        </div>
+        <div class="stack-card">
+          <div class="stack-ico">库</div>
+          <h4>大规模语料检索</h4>
+          <p>下载 21,050 首《全宋词》，扫描 147,663 组连续八句窗口，实际复现并命中柳永《雨霖铃》第一候选。</p>
+        </div>
+        <div class="stack-card">
+          <div class="stack-ico">▶</div>
+          <h4>端到端工程交付</h4>
+          <p>从登录态抓取、音频裁剪、Canvas 可视化、动态制作日志到 Playwright 录屏与 ffmpeg 合成，一条链自动完成。</p>
+        </div>
+      </div>
+      <div class="boundary-note">
+        <b>诚实边界：</b>这套方法成立的前提是“输入法为全拼 + 词汇范围限定为中国古诗词/宋词”。
+        如果不限定题材或改用九宫格/双拼/有改字选词，搜索空间会指数级膨胀，单凭敲击声无法唯一反推；
+        原视频作者也在置顶评论里说明了这一点。本网页展示的是可复核的推理主链路。
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <b>听键成诗</b> · 由 AI Agent 端到端自主实现 · 真实音频信号处理 × 全宋词语料检索 × 交互可视化 × 自动录屏<br>
+    素材来源：小红书 @_Turing《被GPT震惊到了！》（仅作技术复现与演示）
+  </footer>
+
+  <!-- Demo Outro -->
+  <div class="demo-outro" id="demoOutro">
+    <div class="do-eyebrow">END-TO-END · AI AGENT BUILD</div>
+    <h2>从 28.51 秒键盘噪声，到《雨霖铃》</h2>
+    <p>链接解析与下载 → ffmpeg 抽帧裁音 → numpy/scipy 信号处理 → 21,050 首《全宋词》真实漏斗 → 原生 Canvas 交互网页 → 1920×1080 自动录屏，全程由 AI Agent 在当前会话中自主完成。</p>
+    <div class="do-stats">
+      <div><b>456,160</b><span>音频采样点</span></div>
+      <div><b>21,050</b><span>宋词条目</span></div>
+      <div><b>147,663 → 1</b><span>语料收敛</span></div>
+      <div><b>8 步</b><span>可交互演示</span></div>
+    </div>
+    <div class="do-tags">
+      <span>真实音频</span><span>真实全宋词检索</span><span>Canvas 可视化</span><span>自动录屏</span><span>可复查脚本</span>
+    </div>
+    <div class="do-terminal">
+      <div class="term-bar">
+        <div class="term-dots"><i></i><i></i><i></i></div>
+        <span>agent@local — 制作过程回放</span>
+        <span class="term-live">● BUILD LOG</span>
+      </div>
+      <div class="term-body" id="outroTerm"></div>
+    </div>
+  </div>
+
+  <audio id="audio" src="assets/keyboard_28s.mp3" preload="auto"></audio>
+  <script src="data.js"></script>
+  <script src="schedule.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
