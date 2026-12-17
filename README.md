@@ -4,7 +4,9 @@
 
 ## 打开方式
 
-- **直接双击 `index.html`** 即可离线浏览（无需服务器、无外部依赖）。
+- **在线交互网页（GitHub Pages）**：https://alice-p197.github.io/keyboard-poem-demo/
+- **在线自动放映**：https://alice-p197.github.io/keyboard-poem-demo/?demo=1
+- **直接双击 `index.html`** 也可离线浏览（无需服务器、无外部依赖）。
 - 演示视频：同目录 [`demo.mp4`](demo.mp4)（1920×1080，111.9 秒，10.3 MB，含中文旁白 + 紧张氛围配乐 + 同步键盘原声）。
 - 自动放映模式：`index.html?demo=1`（网页会自动走完 8 步并显示制作日志）。
 
