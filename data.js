@@ -11565,7 +11565,7 @@ window.DEMO_DATA = {
   "work_log": [
     {
       "t": "14:30:57",
-      "cmd": "playwright + .xhs/xhs-state.json -> xhslink.com/o/45OBwhcnOth",
+      "cmd": "playwright + 本机登录态 -> xhslink.com/o/45OBwhcnOth",
       "out": "200 OK · 笔记 6b215dd7000000000f02a4d0 · 视频直链解析成功"
     },
     {

@@ -308,7 +308,7 @@ data = {
                       '多情自古伤离别', '更那堪', '冷落清秋节']
     },
     'work_log': [
-        {'t': '14:30:57', 'cmd': 'playwright + .xhs/xhs-state.json -> xhslink.com/o/45OBwhcnOth', 'out': '200 OK · 笔记 6b215dd7000000000f02a4d0 · 视频直链解析成功'},
+        {'t': '14:30:57', 'cmd': 'playwright + 本机登录态 -> xhslink.com/o/45OBwhcnOth', 'out': '200 OK · 笔记 6b215dd7000000000f02a4d0 · 视频直链解析成功'},
         {'t': '14:31:32', 'cmd': 'curl -L <og:video> -o xhs_被GPT震惊到了.mp4', 'out': '7.9 MB · 1564×720 · 30fps · 208.47s · H.264/AAC'},
         {'t': '14:31:50', 'cmd': 'ffmpeg -i video.mp4 -vf "fps=1/8,tile=3x3" + 22 keyframes', 'out': '提取 22 张关键帧，逐页识别 8 步分析流程'},
         {'t': '14:32:00', 'cmd': 'ffmpeg -i video.mp4 -t 28.51 -ac 1 -ar 16000 keyboard_28s.wav', 'out': '456,160 samples · 28.51s 机械键盘原声'},
